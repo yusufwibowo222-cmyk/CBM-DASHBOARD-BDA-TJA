@@ -212,6 +212,9 @@
           <select id="filterModel" onchange="renderAll()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-[#f9fcfa]">
             <option value="ALL">Semua Model</option>
           </select>
+          <select id="filterKomponen" onchange="renderAll()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-700">
+            <option value="ALL">Semua Komponen</option>
+          </select>
           <button onclick="resetFilters()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">Reset Filter</button>
         </div>
       </div>
@@ -490,6 +493,7 @@ function sortRecordsLatestFirst(rows) {
         const src = loadLocalOrSample();
         statusEl.textContent = "Sumber: " + src + " (SHEET_CSV_URL belum diisi)";
         populateModelFilter();
+        populateKomponenFilter();
         renderAll();
         return;
       }
@@ -514,6 +518,7 @@ function sortRecordsLatestFirst(rows) {
         statusEl.textContent = "Gagal fetch Sheet — Fallback ke " + src;
       }
       populateModelFilter();
+      populateKomponenFilter();
       renderAll();
     }
 
@@ -525,7 +530,18 @@ function sortRecordsLatestFirst(rows) {
         models.map(m => `<option value="${m}">${m}</option>`).join("");
       if (models.includes(current)) sel.value = current;
     }
+function populateKomponenFilter() {
+  const sel = document.getElementById("filterKomponen");
+  if (!sel) return;
+  const current = sel.value;
+  const list = [...new Set(
+    records.map(r => String(r.komponen ?? r.KOMPONEN ?? r.component ?? "").trim()).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b));
 
+  sel.innerHTML = '<option value="ALL">Semua Komponen</option>' +
+    list.map(k => `<option value="${k.replace(/"/g, "&quot;")}">${k}</option>`).join("");
+  if (list.includes(current)) sel.value = current;
+}
     function getPillarRecords() {
       if (activePillar === "ALL") return records;
       return records.filter(r => r.cbm.toLowerCase() === activePillar.toLowerCase());
@@ -664,9 +680,11 @@ function sortRecordsLatestFirst(rows) {
       const fStatus = document.getElementById("filterStatus").value;
       const fRating = document.getElementById("filterRating").value;
       const fModel = document.getElementById("filterModel").value;
+      const fKomponen = document.getElementById("filterKomponen")?.value || "ALL";
 
       const filtered = pillarData.filter(r => {
         if (fStatus !== "ALL" && r.status !== fStatus) return false;
+        if (fKomponen !== "ALL" && String(r.komponen || "").trim() !== fKomponen) return false;
         if (fRating !== "ALL" && r.rating !== fRating) return false;
         if (fModel !== "ALL" && r.model !== fModel) return false;
         if (q) {
@@ -720,6 +738,7 @@ function sortRecordsLatestFirst(rows) {
       document.getElementById("filterStatus").value = "ALL";
       document.getElementById("filterRating").value = "ALL";
       document.getElementById("filterModel").value = "ALL";
+      document.getElementById("filterKomponen").value = "ALL";
       renderAll();
     }
 
@@ -749,6 +768,7 @@ function sortRecordsLatestFirst(rows) {
       records.unshift(newRec);
       saveLocal();
       populateModelFilter();
+      populateKomponenFilter();
       closeAddModal();
       e.target.reset();
       renderAll();
@@ -766,6 +786,7 @@ function sortRecordsLatestFirst(rows) {
       records = mode === "replace" ? parsed : [...parsed, ...records];
       saveLocal();
       populateModelFilter();
+      populateKomponenFilter();
       closeImportModal();
       document.getElementById("csvPasteArea").value = "";
       renderAll();
@@ -792,6 +813,7 @@ function sortRecordsLatestFirst(rows) {
       records = JSON.parse(JSON.stringify(SAMPLE_DATA));
       saveLocal();
       populateModelFilter();
+      populateKomponenFilter();
       renderAll();
     }
 
