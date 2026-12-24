@@ -63,18 +63,6 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           Refresh Data
         </button>
-        <button id="btnAdd" onclick="openAddModal()" class="admin-only px-3 py-2 rounded-lg text-xs font-semibold bg-white text-[#14532d] hover:bg-emerald-50 transition shadow-sm flex items-center gap-1.5">
-          <span>+ Tambah Data</span>
-        </button>
-        <button id="btnImport" onclick="openImportModal()" class="admin-only px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-white text-[#14532d] border border-emerald-200 transition">
-          Import / Paste CSV
-        </button>
-        <button id="btnExport" onclick="exportCSV()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 transition">
-          Export CSV
-        </button>
-        <button id="btnReset" onclick="resetToSample()" class="admin-only px-3 py-2 rounded-lg text-xs font-semibold bg-rose-500/80 hover:bg-rose-600 text-white transition">
-          Reset Contoh
-        </button>
       </div>
     </div>
   </header>
@@ -489,8 +477,10 @@
         if (!parsed.length) throw new Error("CSV kosong / format tidak sesuai");
         records = parsed;
         saveLocal();
-        const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-        statusEl.textContent = "Live Google Sheets (" + records.length + " baris) • Update " + now;
+        const d = new Date();
+        const tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        const jam = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = "Live Google Sheets (" + records.length + " baris) • Update " + tgl + " " + jam;      
       } catch (err) {
         console.warn("Fetch CSV gagal:", err);
         const src = loadLocalOrSample();
