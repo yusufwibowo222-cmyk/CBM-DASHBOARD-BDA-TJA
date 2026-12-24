@@ -73,8 +73,8 @@
     <section class="glass-card rounded-2xl p-4">
       <div class="flex items-center justify-between mb-3">
         <div>
-          <h2 class="text-sm font-bold text-[#14532d] uppercase tracking-wider">Smart CBM Switcher</h2>
-          <p class="text-xs text-slate-500">Pilih pilar CBM untuk memfilter seluruh KPI, kartu Rating, panel detail, dan tabel secara otomatis.</p>
+          <h2 class="text-sm font-bold text-[#14532d] uppercase tracking-wider">DATA CBM SWITCHER</h2>
+          <p class="text-xs text-slate-500">Pilih CBM untuk memfilter seluruh data secara otomatis.</p>
         </div>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
           <span class="w-2 h-2 rounded-full bg-red-500 badge-pulse inline-block"></span>
@@ -102,7 +102,7 @@
       <!-- Status OPEN (Bad C & X) -->
       <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border-l-4 border-l-rose-500">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Status OPEN</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">WO OPEN</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Bad (C &amp; X)</span>
         </div>
         <div class="text-3xl font-extrabold text-rose-600 mt-2" id="kpiBadOpen">0</div>
@@ -114,7 +114,7 @@
       <!-- Status CLOSE (Bad C & X) -->
       <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border-l-4 border-l-emerald-600">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Status CLOSE</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">WO CLOSE</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Bad (C &amp; X)</span>
         </div>
         <div class="text-3xl font-extrabold text-emerald-700 mt-2" id="kpiBadClose">0</div>
@@ -138,43 +138,43 @@
 
     <!-- RATING CARDS (X, C, B, A) -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <button onclick="openDetailPanel('X')" class="glass-card rounded-2xl p-4 text-left hover:border-red-400 hover:shadow-md transition cursor-pointer">
+      <button onclick="openDetailPanel('X')" class="rounded-2xl p-4 text-left bg-slate-900 text-white border border-slate-800 hover:border-slate-600 shadow-sm transition cursor-pointer">
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Rating X &bull; Severe</span>
-          <span class="text-xs text-slate-400 font-semibold">Bad</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-slate-900">Rating X &bull; Severe</span>
+          <span class="text-xs text-slate-300 font-semibold">Very Bad</span>
         </div>
-        <div class="text-2xl font-extrabold text-red-700 mt-2" id="cardCountX">0</div>
-        <div class="text-[11px] text-slate-500 mt-1" id="cardSubX">0 OPEN &bull; 0 CLOSE</div>
+        <div class="text-2xl font-extrabold text-white mt-2" id="cardCountX">0</div>
+        <div class="text-[11px] text-slate-300 mt-1" id="cardSubX">0 OPEN &bull; 0 CLOSE</div>
       </button>
 
-      <button onclick="openDetailPanel('C')" class="glass-card rounded-2xl p-4 text-left hover:border-orange-400 hover:shadow-md transition cursor-pointer">
+      <button onclick="openDetailPanel('C')" class="glass-card rounded-2xl p-4 text-left border-l-4 border-l-red-600 hover:border-red-400 hover:shadow-md transition cursor-pointer">
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800">Rating C &bull; Critical</span>
-          <span class="text-xs text-slate-400 font-semibold">Bad</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Rating C &bull; Critical</span>
+          <span class="text-xs text-red-600 font-semibold">Bad</span>
         </div>
-        <div class="text-2xl font-extrabold text-orange-600 mt-2" id="cardCountC">0</div>
+        <div class="text-2xl font-extrabold text-red-600 mt-2" id="cardCountC">0</div>
         <div class="text-[11px] text-slate-500 mt-1" id="cardSubC">0 OPEN &bull; 0 CLOSE</div>
       </button>
 
-      <button onclick="openDetailPanel('B')" class="glass-card rounded-2xl p-4 text-left hover:border-amber-400 hover:shadow-md transition cursor-pointer">
+      <button onclick="openDetailPanel('B')" class="glass-card rounded-2xl p-4 text-left border-l-4 border-l-yellow-400 hover:border-yellow-400 hover:shadow-md transition cursor-pointer">
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Rating B &bull; Caution</span>
-          <span class="text-xs text-slate-400 font-semibold">Good</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-100 text-yellow-900">Rating B &bull; Caution</span>
+          <span class="text-xs text-yellow-700 font-semibold">Not Bad</span>
         </div>
-        <div class="text-2xl font-extrabold text-amber-600 mt-2" id="cardCountB">0</div>
-        <div class="text-[11px] text-slate-500 mt-1">Pemantauan rutin (GOOD)</div>
+        <div class="text-2xl font-extrabold text-yellow-500 mt-2" id="cardCountB">0</div>
+        <div class="text-[11px] text-slate-500 mt-1">Pemantauan rutin (Not Bad)</div>
       </button>
 
-      <button onclick="openDetailPanel('A')" class="glass-card rounded-2xl p-4 text-left hover:border-emerald-400 hover:shadow-md transition cursor-pointer">
+      <button onclick="openDetailPanel('A')" class="glass-card rounded-2xl p-4 text-left border-l-4 border-l-emerald-600 hover:border-emerald-400 hover:shadow-md transition cursor-pointer">
         <div class="flex items-center justify-between">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Rating A &bull; Normal</span>
-          <span class="text-xs text-slate-400 font-semibold">Good</span>
+          <span class="text-xs text-emerald-700 font-semibold">Good</span>
         </div>
         <div class="text-2xl font-extrabold text-emerald-700 mt-2" id="cardCountA">0</div>
         <div class="text-[11px] text-slate-500 mt-1">Kondisi normal (GOOD)</div>
       </button>
     </section>
-
+    
     <!-- EXPANDABLE DETAIL PANEL (READ-ONLY BADGES) -->
     <section id="detailPanel" class="hidden glass-card rounded-2xl p-4 border-l-4 border-l-[#1e6b3a]">
       <div class="flex items-center justify-between mb-3">
@@ -456,7 +456,34 @@
       records = JSON.parse(JSON.stringify(SAMPLE_DATA));
       return "Data Contoh (12 baris)";
     }
+function parseDateValue(val) {
+  const s = String(val || "").trim();
+  if (!s) return 0;
 
+  // Format YYYY-MM-DD (seperti 2026-12-02)
+  const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+
+  // Format DD/MM/YYYY atau DD-MM-YYYY
+  const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? 0 : t;
+}
+
+function sortRecordsLatestFirst(rows) {
+  return [...rows].sort((a, b) => {
+    const da = parseDateValue(a.tanggal ?? a.TANGGAL ?? a.date ?? a.Date);
+    const db = parseDateValue(b.tanggal ?? b.TANGGAL ?? b.date ?? b.Date);
+    if (db !== da) return db - da; // terbaru di atas
+
+    // Jika tanggal sama, HM terbesar di atas (opsional)
+    const hma = Number(String(a.hm ?? a.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
+    const hmb = Number(String(b.hm ?? b.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
+    return hmb - hma;
+  });
+}
     async function refreshFromSheet(isInitial = false) {
       const statusEl = document.getElementById("dataSourceStatus");
       if (!SHEET_CSV_URL || SHEET_CSV_URL.trim() === "") {
@@ -475,7 +502,7 @@
         const text = await res.text();
         const parsed = parseCSVLines(text);
         if (!parsed.length) throw new Error("CSV kosong / format tidak sesuai");
-        records = parsed;
+        records = sortRecordsLatestFirst(parsed);
         saveLocal();
         const d = new Date();
         const tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
@@ -534,9 +561,9 @@
 
     function ratingBadge(r) {
       const map = {
-        X: "bg-red-100 text-red-800 border-red-200",
-        C: "bg-orange-100 text-orange-800 border-orange-200",
-        B: "bg-amber-100 text-amber-800 border-amber-200",
+        X: "bg-slate-900 text-white border-slate-900",
+        C: "bg-red-100 text-red-700 border-red-200",
+        B: "bg-yellow-100 text-yellow-900 border-yellow-300",
         A: "bg-emerald-100 text-emerald-800 border-emerald-200"
       };
       return `<span class="inline-flex items-center justify-center w-7 h-6 rounded-md text-xs font-extrabold border ${map[r] || map.A}">${r}</span>`;
