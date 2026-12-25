@@ -144,17 +144,17 @@
         </div>
       </div>
 
-      <!-- Priority / Critical (X Open) -->
-      <button onclick="openDetailPanel('PRIORITY')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between border-l-4 border-l-red-600 hover:ring-2 hover:ring-red-300 transition cursor-pointer">
-        <div class="flex items-center justify-between w-full">
-          <span class="text-xs font-bold uppercase tracking-wider text-red-700">Priority / Critical</span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-bold">X &bull; OPEN</span>
-        </div>
-        <div class="text-3xl font-extrabold text-red-600 mt-2" id="kpiPriorityCount">0</div>
-        <div class="mt-3 pt-2.5 border-t border-red-100 text-xs text-red-700/80 font-medium">
-          Klik untuk melihat daftar unit Severe OPEN &rarr;
-        </div>
-      </button>
+      <!-- Priority / Critical (X & C Open, urut X -> C) -->
+           <button onclick="openDetailPanel('PRIORITY')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between">
+           <div class="flex items-center justify-between w-full">
+           <span class="text-xs font-bold uppercase tracking-wider text-red-700">Priority / Critical</span>
+           <span id="priorityBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-bold">X &amp; C &bull; OPEN</span>
+      </div>
+      <div class="text-3xl font-extrabold text-red-600 mt-2" id="kpiPriorityCount">0</div>
+      <div id="prioritySubtext" class="mt-3 pt-2.5 border-t border-red-100 text-xs text-red-700/80 font-medium">
+      Klik untuk melihat daftar unit X OPEN lalu C OPEN &rarr;
+      </div>
+    </button>
     </section>
 
     <!-- RATING CARDS (X, C, B, A) -->
@@ -615,8 +615,11 @@ function populateKomponenFilter() {
 
       let items = [];
       if (key === "PRIORITY") {
-        title.textContent = "Priority / Critical — Rating X (Severe) OPEN";
-        items = subset.filter(r => r.rating === "X" && r.status === "OPEN");
+      const rank = { X: 0, C: 1 };
+      title.textContent = "Priority / Critical – Rating X lalu C OPEN";
+      items = subset
+        .filter((r) => (r.rating === "X" || r.rating === "C") && r.status === "OPEN")
+        .sort((a, b) => (rank[a.rating] ?? 9) - (rank[b.rating] ?? 9));
       } else {
         const names = { X: "Severe", C: "Critical", B: "Caution", A: "Normal" };
         title.textContent = `Daftar Unit — Rating ${key} (${names[key]})`;
@@ -671,7 +674,7 @@ function populateKomponenFilter() {
       const badTotal = badList.length;
       const badOpen = badList.filter(r => r.status === "OPEN").length;
       const badClose = badList.filter(r => r.status === "CLOSE").length;
-      const priority = pillarData.filter(r => r.rating === "X" && r.status === "OPEN").length;
+      const priority = pillarData.filter(r => (r.rating === "X" || r.rating === "C") && r.status === "OPEN").length;
 
       document.getElementById("kpiPillarLabel").textContent = activePillar === "ALL" ? "Semua CBM" : activePillar;
       document.getElementById("kpiTotalSample").textContent = total;
@@ -682,6 +685,10 @@ function populateKomponenFilter() {
       document.getElementById("kpiBadTotalRef1").textContent = badTotal;
       document.getElementById("kpiBadTotalRef2").textContent = badTotal;
       document.getElementById("kpiPriorityCount").textContent = priority;
+      const xOpenCount = pillarData.filter(r => r.rating === "X" && r.status === "OPEN").length;
+const cOpenCount = pillarData.filter(r => r.rating === "C" && r.status === "OPEN").length;
+document.getElementById("prioritySubtext").textContent =
+  `${xOpenCount} X OPEN • ${cOpenCount} C OPEN (klik lihat daftar →)`;
 
       // Rating Cards
       ["X", "C", "B", "A"].forEach(r => {
