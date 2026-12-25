@@ -631,6 +631,11 @@ function populateKomponenFilter() {
       } else {
         list.innerHTML = items.map(it => {
           const stClass = it.status === "OPEN" ? "bg-rose-100 text-rose-800" : (it.status === "CLOSE" ? "bg-emerald-100 text-emerald-800" : "bg-teal-100 text-teal-800");
+          const rtBadge = it.rating === "X"
+  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white">X</span>`
+  : it.rating === "C"
+  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">C</span>`
+  : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${it.rating}</span>`;
           return `
             <div class="p-3 rounded-xl border border-emerald-100 bg-[#f9fcfa] flex flex-col justify-between gap-2">
               <div class="flex items-start justify-between gap-2">
@@ -638,7 +643,10 @@ function populateKomponenFilter() {
                   <div class="font-bold text-slate-800 text-xs">${it.unitId} &bull; ${it.komponen}</div>
                   <div class="text-[11px] text-slate-500">${it.model} (${it.cbm})</div>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${it.status}</span>
+               <div class="flex items-center gap-1 shrink-0">
+  ${rtBadge}
+  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${it.status}</span>
+</div>
               </div>
               <p class="text-[11px] text-slate-600 leading-relaxed">${it.source}</p>
               <div class="text-[10px] text-slate-400">Tanggal: ${it.tanggal} &bull; HM: ${Number(it.hm).toLocaleString("id-ID")}</div>
