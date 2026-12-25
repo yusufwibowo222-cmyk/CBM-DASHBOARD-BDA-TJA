@@ -53,16 +53,17 @@
 </head>
 <body class="text-slate-800 min-h-screen">
 <!-- WATERMARK BACKGROUND HALAMAN (TAJAM DI TEKS, PUDAR DI FOTO) -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none">
-      <img
-        src="./Background%20Header.jpeg"
-        alt=""
-        class="w-full h-full object-cover object-center opacity-[0.03] grayscale contrast-125"
-      />
-      <div class="absolute inset-0 bg-white/80"></div>
-    </div>
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none">
+    <img
+      src="./Background%20Header.jpeg"
+      alt=""
+      class="w-full h-full object-cover object-center opacity-[0.03] grayscale contrast-125"
+    />
+    <div class="absolute inset-0 bg-white/80"></div>
+  </div>
+
 <!-- HEADER -->
-   <header style="position: sticky; top: 0; z-index: 50;" class="bg-gradient-to-r from-white via-[#1e6b3a] via-25% to-[#14532d] text-white shadow-md">
+  <header style="position: sticky; top: 0; z-index: 50;" class="bg-gradient-to-r from-white via-[#1e6b3a] via-25% to-[#14532d] text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center gap-3.5 min-w-0 flex-wrap sm:flex-nowrap">
         <img src="./Logo%20Karunia.png" alt="Logo Karunia" class="h-14 sm:h-16 w-auto object-contain shrink-0" />
@@ -87,7 +88,7 @@
       </div>
     </div>
   </header>
-   
+
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
     <!-- SMART CBM SWITCHER (4 PILLARS + ALL) -->
@@ -107,7 +108,6 @@
 
     <!-- KPI CARDS -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Total Sample -->
       <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Sample</span>
@@ -120,7 +120,6 @@
         </div>
       </div>
 
-      <!-- Status OPEN (Bad C & X) -->
       <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border-l-4 border-l-rose-500">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">WO OPEN</span>
@@ -132,7 +131,6 @@
         </div>
       </div>
 
-      <!-- Status CLOSE (Bad C & X) -->
       <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border-l-4 border-l-emerald-600">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">WO CLOSE</span>
@@ -144,17 +142,16 @@
         </div>
       </div>
 
-      <!-- Priority / Critical (X & C Open, urut X -> C) -->
-           <button onclick="openDetailPanel('PRIORITY')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between">
-           <div class="flex items-center justify-between w-full">
-           <span class="text-xs font-bold uppercase tracking-wider text-red-700">Priority / Critical</span>
-           <span id="priorityBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-bold">X &amp; C &bull; OPEN</span>
-      </div>
-      <div class="text-3xl font-extrabold text-red-600 mt-2" id="kpiPriorityCount">0</div>
-      <div id="prioritySubtext" class="mt-3 pt-2.5 border-t border-red-100 text-xs text-red-700/80 font-medium">
-      Klik untuk melihat daftar unit X OPEN lalu C OPEN &rarr;
-      </div>
-    </button>
+      <button onclick="openDetailPanel('PRIORITY')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-xs font-bold uppercase tracking-wider text-red-700">Priority / Critical</span>
+          <span id="priorityBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-bold">X &amp; C &bull; OPEN</span>
+        </div>
+        <div class="text-3xl font-extrabold text-red-600 mt-2" id="kpiPriorityCount">0</div>
+        <div id="prioritySubtext" class="mt-3 pt-2.5 border-t border-red-100 text-xs text-red-700/80 font-medium">
+          Klik untuk melihat daftar unit X OPEN lalu C OPEN &rarr;
+        </div>
+      </button>
     </section>
 
     <!-- RATING CARDS (X, C, B, A) -->
@@ -195,7 +192,7 @@
         <div class="text-[11px] text-slate-500 mt-1">Kondisi normal (GOOD)</div>
       </button>
     </section>
-    
+
     <!-- EXPANDABLE DETAIL PANEL (READ-ONLY BADGES) -->
     <section id="detailPanel" class="hidden glass-card rounded-2xl p-4 border-l-4 border-l-[#1e6b3a]">
       <div class="flex items-center justify-between mb-3">
@@ -215,8 +212,8 @@
           <h2 class="text-sm font-bold text-[#14532d] uppercase tracking-wider">Daftar Temuan &amp; Status CBM</h2>
           <p class="text-xs text-slate-500" id="tableSummaryText">Menampilkan 0 data</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 w-full lg:w-auto">
-          <input id="filterSearch" oninput="renderAll()" type="text" placeholder="Cari Unit, Model, Komponen..." class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-[#f9fcfa]" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 w-full lg:w-auto">
+          <input id="filterSearch" oninput="renderAll()" type="text" placeholder="Cari Unit, ID HO, WO, No Lab..." class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-[#f9fcfa]" />
           <select id="filterStatus" onchange="renderAll()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-[#f9fcfa]">
             <option value="ALL">Semua Status</option>
             <option value="OPEN">OPEN</option>
@@ -241,7 +238,7 @@
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[980px]">
+        <table class="w-full text-left border-collapse min-w-[1460px]">
           <thead>
             <tr class="bg-[#1e6b3a] text-white text-[11px] uppercase tracking-wider">
               <th class="py-3 px-3 font-semibold">CBM</th>
@@ -254,6 +251,12 @@
               <th class="py-3 px-3 font-semibold">Source of Abnormality</th>
               <th class="py-3 px-3 font-semibold">Action / Rekomendasi</th>
               <th class="py-3 px-3 font-semibold text-center">Status</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap">No Lab</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap">WO Number</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap text-center">WO Date</th>
+              <th class="py-3 px-3 font-semibold">WO Activity</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap text-right">HM Follow Up</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap text-center">Close Date</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-emerald-100 text-xs"></tbody>
@@ -262,7 +265,7 @@
     </section>
 
     <footer class="text-center text-[11px] text-slate-500 pb-6">
-      CBM MONITORING TJA-BDA &bull; Plant Maintenance &bull;Prepared by THOR Since 1922 ♥.
+      CBM MONITORING TJA-BDA &bull; Plant Maintenance &bull; Prepared by THOR Since 1922 ♥.
     </footer>
   </main>
 
@@ -344,7 +347,7 @@
         <button onclick="closeImportModal()" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
       </div>
       <div class="p-5 space-y-3 text-xs">
-        <p class="text-slate-600">Urutan kolom wajib: <strong>CBM, Unit ID, Model, Tanggal, HM, Komponen, Rating, Source of Abnormality, Action / Rekomendasi, Status</strong> (mendukung copy-paste tab dari Excel maupun koma CSV).</p>
+        <p class="text-slate-600">Urutan kolom: <strong>CBM, Unit ID, Model, Tanggal, HM, Komponen, Rating, Source of Abnormality, Action / Rekomendasi, Status, No Lab, WO Number, WO Date, WO Activity, HM Follow Up, Close Date, ID HO</strong>.</p>
         <textarea id="csvPasteArea" rows="8" placeholder="PAP	DT-01	Volvo FMX440	2026-12-20	4120	Engine	X	Nilai Fe tinggi	Cek metal jalan	OPEN" class="w-full p-3 rounded-lg border border-slate-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
         <div class="flex items-center gap-4">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
@@ -365,33 +368,17 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI GOOGLE SHEETS CSV (TEMPEL LINK PUBLISH TO WEB DI SINI)
-    // =========================================================================
-    // Contoh:
-    // const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvVMQ_rpM1GpwwI4KNr-rP4n3daOzov9q5YaOk3I-s6K6sJaqXr8nOpN9iOShgT2_XS0yKBQLrvXd-/pub?gid=154062018&single=true&output=csv";
 
     const STORAGE_KEY = "cbm_monitoring_dashboard_v2";
     const CBM_PILLARS = ["ALL", "PAP", "Magnetic Plug", "Filter Cut", "Cylinder Rating"];
 
-    // Deteksi mode Read-Only Viewer (?view=readonly)
     const urlParams = new URLSearchParams(window.location.search);
     const IS_READONLY = urlParams.get("view") === "readonly";
 
     const SAMPLE_DATA = [
-      { id: 1, cbm: "PAP", unitId: "DT-01", model: "Volvo FMX440", tanggal: "2026-12-20", hm: 4120, komponen: "Engine", rating: "X", source: "Fe 160 ppm & Pb tinggi, indikasi wear bearing", action: "Stop unit, cut oil filter & cek metal jalan", status: "OPEN" },
-      { id: 2, cbm: "PAP", unitId: "DT-02", model: "Volvo FMX440", tanggal: "2026-12-21", hm: 3980, komponen: "Transmission", rating: "C", source: "Viskositas turun & kontaminasi partikel logam", action: "Jadwalkan flushing & ganti oli transmisi", status: "OPEN" },
-      { id: 3, cbm: "PAP", unitId: "DT-03", model: "Shacman F3000", tanggal: "2026-12-18", hm: 5120, komponen: "Differential", rating: "B", source: "Kenaikan kadar Cu ringan, masih batas aman", action: "Monitor ulang pada interval PM berikutnya", status: "GOOD" },
-      { id: 4, cbm: "PAP", unitId: "EX-01", model: "Doosan DX300LCA", tanggal: "2026-12-15", hm: 6400, komponen: "Hydraulic", rating: "A", source: "Hasil analisa normal, seluruh elemen aman", action: "Operasi normal sesuai jadwal", status: "GOOD" },
-      { id: 5, cbm: "Magnetic Plug", unitId: "DT-02", model: "Volvo FMX440", tanggal: "2026-12-22", hm: 3995, komponen: "Final Drive", rating: "X", source: "Serpihan gram tebal menempel pada magnetic plug", action: "Evakuasi unit & inspeksi planetary gear", status: "OPEN" },
-      { id: 6, cbm: "Magnetic Plug", unitId: "DT-04", model: "Shacman F3000", tanggal: "2026-12-19", hm: 4710, komponen: "Transfer Case", rating: "C", source: "Gram halus berlebih pada drain plug", action: "Bersihkan plug & cek backlash gear", status: "CLOSE" },
-      { id: 7, cbm: "Magnetic Plug", unitId: "GD-01", model: "Komatsu GD705-5", tanggal: "2026-12-14", hm: 6180, komponen: "Tandem Drive", rating: "B", source: "Debu logam tipis normal wear-in", action: "Catat tren & cek ulang 250 HM", status: "GOOD" },
-      { id: 8, cbm: "Filter Cut", unitId: "EX-01", model: "Doosan DX300LCA", tanggal: "2026-12-23", hm: 6450, komponen: "Hydraulic", rating: "C", source: "Partikel logam pada elemen return filter", action: "Ganti filter & flushing tangki hidrolik", status: "OPEN" },
-      { id: 9, cbm: "Filter Cut", unitId: "DT-01", model: "Volvo FMX440", tanggal: "2026-12-12", hm: 4080, komponen: "Engine", rating: "A", source: "Elemen filter bersih, tidak ada indikasi abnormal", action: "Lanjutkan operasi normal", status: "GOOD" },
-      { id: 10, cbm: "Filter Cut", unitId: "DT-05", model: "Volvo FMX440", tanggal: "2026-12-10", hm: 3520, komponen: "Steering", rating: "B", source: "Serat halus minimal pada media filter", action: "Pantau tekanan steering", status: "GOOD" },
-      { id: 11, cbm: "Cylinder Rating", unitId: "DT-03", model: "Shacman F3000", tanggal: "2026-12-24", hm: 5160, komponen: "Engine", rating: "X", source: "Kompresi silinder #5 drop signifikan", action: "Asesmen top overhaul & cek liner/ring", status: "OPEN" },
-      { id: 12, cbm: "Cylinder Rating", unitId: "GD-01", model: "Komatsu GD705-5", tanggal: "2026-12-16", hm: 6210, komponen: "Engine", rating: "A", source: "Balance & tekanan kompresi merata", action: "Operasi normal sesuai jadwal", status: "GOOD" }
+      { id: 1, cbm: "PAP", unitId: "DT-01", idHo: "", model: "Volvo FMX440", tanggal: "2026-12-20", hm: 4120, komponen: "Engine", rating: "X", source: "Fe 160 ppm & Pb tinggi, indikasi wear bearing", action: "Stop unit, cut oil filter & cek metal jalan", status: "OPEN", noLab: "-", woNumber: "-", woDate: "-", woActivity: "-", hmFollowUp: null, closeDate: "-" },
+      { id: 2, cbm: "PAP", unitId: "DT-02", idHo: "", model: "Volvo FMX440", tanggal: "2026-12-21", hm: 3980, komponen: "Transmission", rating: "C", source: "Viskositas turun & kontaminasi partikel logam", action: "Jadwalkan flushing & ganti oli transmisi", status: "OPEN", noLab: "-", woNumber: "-", woDate: "-", woActivity: "-", hmFollowUp: null, closeDate: "-" }
     ];
 
     let records = [];
@@ -438,9 +425,9 @@
       }
 
       const rows = lines.map(splitRow);
-      // Lewati header jika baris pertama berisi kata 'CBM' atau 'Unit ID'
       const startIdx = rows[0][0].toUpperCase().includes("CBM") ? 1 : 0;
       const parsed = [];
+
       for (let i = startIdx; i < rows.length; i++) {
         const cols = rows[i];
         if (cols.length < 7) continue;
@@ -456,7 +443,14 @@
           rating: ["X", "C", "B", "A"].includes(rating) ? rating : "A",
           source: cols[7] || "-",
           action: cols[8] || "-",
-          status: normalizeStatus(rating, cols[9])
+          status: normalizeStatus(rating, cols[9]),
+          noLab: cols[10] || "-",
+          woNumber: cols[11] || "-",
+          woDate: cols[12] || "-",
+          woActivity: cols[13] || "-",
+          hmFollowUp: cols[14] ? normalizeHm(cols[14]) : null,
+          closeDate: cols[15] || "-",
+          idHo: cols[16] || ""
         });
       }
       return parsed;
@@ -478,36 +472,31 @@
         }
       } catch (e) {}
       records = JSON.parse(JSON.stringify(SAMPLE_DATA));
-      return "Data Contoh (12 baris)";
+      return "Data Contoh";
     }
-function parseDateValue(val) {
-  const s = String(val || "").trim();
-  if (!s) return 0;
 
-  // Format YYYY-MM-DD (seperti 2026-12-02)
-  const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+    function parseDateValue(val) {
+      const s = String(val || "").trim();
+      if (!s) return 0;
+      const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+      const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+      const t = Date.parse(s);
+      return Number.isNaN(t) ? 0 : t;
+    }
 
-  // Format DD/MM/YYYY atau DD-MM-YYYY
-  const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-  if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+    function sortRecordsLatestFirst(rows) {
+      return [...rows].sort((a, b) => {
+        const da = parseDateValue(a.tanggal ?? a.TANGGAL ?? a.date ?? a.Date);
+        const db = parseDateValue(b.tanggal ?? b.TANGGAL ?? b.date ?? b.Date);
+        if (db !== da) return db - da;
+        const hma = Number(String(a.hm ?? a.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
+        const hmb = Number(String(b.hm ?? b.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
+        return hmb - hma;
+      });
+    }
 
-  const t = Date.parse(s);
-  return Number.isNaN(t) ? 0 : t;
-}
-
-function sortRecordsLatestFirst(rows) {
-  return [...rows].sort((a, b) => {
-    const da = parseDateValue(a.tanggal ?? a.TANGGAL ?? a.date ?? a.Date);
-    const db = parseDateValue(b.tanggal ?? b.TANGGAL ?? b.date ?? b.Date);
-    if (db !== da) return db - da; // terbaru di atas
-
-    // Jika tanggal sama, HM terbesar di atas (opsional)
-    const hma = Number(String(a.hm ?? a.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
-    const hmb = Number(String(b.hm ?? b.HM ?? 0).replace(/[^\d.-]/g, "")) || 0;
-    return hmb - hma;
-  });
-}
     async function refreshFromSheet(isInitial = false) {
       const statusEl = document.getElementById("dataSourceStatus");
       if (!SHEET_CSV_URL || SHEET_CSV_URL.trim() === "") {
@@ -532,7 +521,7 @@ function sortRecordsLatestFirst(rows) {
         const d = new Date();
         const tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
         const jam = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-        statusEl.textContent = "Live Google Sheets (" + records.length + " baris) • Update " + tgl + " " + jam;      
+        statusEl.textContent = "Live Google Sheets (" + records.length + " baris) • Update " + tgl + " " + jam;
       } catch (err) {
         console.warn("Fetch CSV gagal:", err);
         const src = loadLocalOrSample();
@@ -551,18 +540,20 @@ function sortRecordsLatestFirst(rows) {
         models.map(m => `<option value="${m}">${m}</option>`).join("");
       if (models.includes(current)) sel.value = current;
     }
-function populateKomponenFilter() {
-  const sel = document.getElementById("filterKomponen");
-  if (!sel) return;
-  const current = sel.value;
-  const list = [...new Set(
-    records.map(r => String(r.komponen ?? r.KOMPONEN ?? r.component ?? "").trim()).filter(Boolean)
-  )].sort((a, b) => a.localeCompare(b));
 
-  sel.innerHTML = '<option value="ALL">Semua Komponen</option>' +
-    list.map(k => `<option value="${k.replace(/"/g, "&quot;")}">${k}</option>`).join("");
-  if (list.includes(current)) sel.value = current;
-}
+    function populateKomponenFilter() {
+      const sel = document.getElementById("filterKomponen");
+      if (!sel) return;
+      const current = sel.value;
+      const list = [...new Set(
+        records.map(r => String(r.komponen ?? r.KOMPONEN ?? r.component ?? "").trim()).filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b));
+
+      sel.innerHTML = '<option value="ALL">Semua Komponen</option>' +
+        list.map(k => `<option value="${k.replace(/"/g, "&quot;")}">${k}</option>`).join("");
+      if (list.includes(current)) sel.value = current;
+    }
+
     function getPillarRecords() {
       if (activePillar === "ALL") return records;
       return records.filter(r => r.cbm.toLowerCase() === activePillar.toLowerCase());
@@ -615,11 +606,11 @@ function populateKomponenFilter() {
 
       let items = [];
       if (key === "PRIORITY") {
-      const rank = { X: 0, C: 1 };
-      title.textContent = "Priority / Critical – Rating X lalu C OPEN";
-      items = subset
-        .filter((r) => (r.rating === "X" || r.rating === "C") && r.status === "OPEN")
-        .sort((a, b) => (rank[a.rating] ?? 9) - (rank[b.rating] ?? 9));
+        const rank = { X: 0, C: 1 };
+        title.textContent = "Priority / Critical – Rating X lalu C OPEN";
+        items = subset
+          .filter((r) => (r.rating === "X" || r.rating === "C") && r.status === "OPEN")
+          .sort((a, b) => (rank[a.rating] ?? 9) - (rank[b.rating] ?? 9));
       } else {
         const names = { X: "Severe", C: "Critical", B: "Caution", A: "Normal" };
         title.textContent = `Daftar Unit — Rating ${key} (${names[key]})`;
@@ -632,21 +623,23 @@ function populateKomponenFilter() {
         list.innerHTML = items.map(it => {
           const stClass = it.status === "OPEN" ? "bg-rose-100 text-rose-800" : (it.status === "CLOSE" ? "bg-emerald-100 text-emerald-800" : "bg-teal-100 text-teal-800");
           const rtBadge = it.rating === "X"
-  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white">X</span>`
-  : it.rating === "C"
-  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">C</span>`
-  : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${it.rating}</span>`;
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white">X</span>`
+            : it.rating === "C"
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">C</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${it.rating}</span>`;
+          const idHoLabel = it.idHo && it.idHo !== it.unitId ? ` • ID HO: ${it.idHo}` : "";
+
           return `
             <div class="p-3 rounded-xl border border-emerald-100 bg-[#f9fcfa] flex flex-col justify-between gap-2">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="font-bold text-slate-800 text-xs">${it.unitId} &bull; ${it.komponen}</div>
-                  <div class="text-[11px] text-slate-500">${it.model} (${it.cbm})</div>
+                  <div class="text-[11px] text-slate-500">${it.model} (${it.cbm})${idHoLabel}</div>
                 </div>
-               <div class="flex items-center gap-1 shrink-0">
-  ${rtBadge}
-  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${it.status}</span>
-</div>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${rtBadge}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stClass}">${it.status}</span>
+                </div>
               </div>
               <p class="text-[11px] text-slate-600 leading-relaxed">${it.source}</p>
               <div class="text-[10px] text-slate-400">Tanggal: ${it.tanggal} &bull; HM: ${Number(it.hm).toLocaleString("id-ID")}</div>
@@ -662,20 +655,10 @@ function populateKomponenFilter() {
       document.getElementById("detailPanel").classList.add("hidden");
     }
 
-    function toggleStatus(id) {
-      if (IS_READONLY) return;
-      const item = records.find(r => r.id === id);
-      if (!item || item.rating === "A" || item.rating === "B") return;
-      item.status = item.status === "OPEN" ? "CLOSE" : "OPEN";
-      saveLocal();
-      renderAll();
-    }
-
     function renderAll() {
       renderSwitcher();
       const pillarData = getPillarRecords();
 
-      // KPI Calculation
       const total = pillarData.length;
       const good = pillarData.filter(r => r.rating === "A" || r.rating === "B").length;
       const badList = pillarData.filter(r => r.rating === "C" || r.rating === "X");
@@ -693,12 +676,12 @@ function populateKomponenFilter() {
       document.getElementById("kpiBadTotalRef1").textContent = badTotal;
       document.getElementById("kpiBadTotalRef2").textContent = badTotal;
       document.getElementById("kpiPriorityCount").textContent = priority;
-      const xOpenCount = pillarData.filter(r => r.rating === "X" && r.status === "OPEN").length;
-const cOpenCount = pillarData.filter(r => r.rating === "C" && r.status === "OPEN").length;
-document.getElementById("prioritySubtext").textContent =
-  `${xOpenCount} X OPEN • ${cOpenCount} C OPEN (klik lihat daftar →)`;
 
-      // Rating Cards
+      const xOpenCount = pillarData.filter(r => r.rating === "X" && r.status === "OPEN").length;
+      const cOpenCount = pillarData.filter(r => r.rating === "C" && r.status === "OPEN").length;
+      document.getElementById("prioritySubtext").textContent =
+        `${xOpenCount} X OPEN • ${cOpenCount} C OPEN (klik lihat daftar →)`;
+
       ["X", "C", "B", "A"].forEach(r => {
         const sub = pillarData.filter(d => d.rating === r);
         document.getElementById("cardCount" + r).textContent = sub.length;
@@ -711,7 +694,6 @@ document.getElementById("prioritySubtext").textContent =
 
       if (activeDetailKey) openDetailPanel(activeDetailKey);
 
-      // Table Filtering
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
       const fStatus = document.getElementById("filterStatus").value;
       const fRating = document.getElementById("filterRating").value;
@@ -724,7 +706,7 @@ document.getElementById("prioritySubtext").textContent =
         if (fRating !== "ALL" && r.rating !== fRating) return false;
         if (fModel !== "ALL" && r.model !== fModel) return false;
         if (q) {
-          const hay = `${r.cbm} ${r.unitId} ${r.model} ${r.komponen} ${r.source} ${r.action}`.toLowerCase();
+          const hay = `${r.cbm} ${r.unitId} ${r.idHo || ""} ${r.model} ${r.komponen} ${r.source} ${r.action} ${r.noLab || ""} ${r.woNumber || ""} ${r.woActivity || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -734,20 +716,24 @@ document.getElementById("prioritySubtext").textContent =
 
       const tbody = document.getElementById("tableBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Tidak ada data yang cocok dengan filter saat ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="16" class="py-10 text-center text-slate-500">Tidak ada data yang cocok dengan filter saat ini.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((r, idx) => {
-       const statusUpper = String(r.status || "").trim().toUpperCase();
-       const isSafe = r.rating === "A" || r.rating === "B" || ["CLOSE", "CLOSED", "GOOD"].includes(statusUpper);
-       const cls = isSafe ? "bg-emerald-100 text-emerald-800" : "bg-rose-600 text-white";
-       const statusCell = `<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold ${cls}">${r.status || "-"}</span>`;
+        const statusUpper = String(r.status || "").trim().toUpperCase();
+        const isSafe = r.rating === "A" || r.rating === "B" || ["CLOSE", "CLOSED", "GOOD"].includes(statusUpper);
+        const cls = isSafe ? "bg-emerald-100 text-emerald-800" : "bg-rose-600 text-white";
+        const statusCell = `<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold ${cls}">${r.status || "-"}</span>`;
+        const hmFollowUpText = r.hmFollowUp !== null && r.hmFollowUp !== undefined ? Number(r.hmFollowUp).toLocaleString("id-ID") : "-";
+        const idHoSub = r.idHo && r.idHo !== r.unitId
+          ? `<div class="text-[10px] font-medium text-slate-400">ID HO: ${r.idHo}</div>`
+          : "";
 
         return `
           <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-[#f6fbf8]'} hover:bg-emerald-50/70 transition">
             <td class="py-2.5 px-3 font-semibold text-[#14532d] whitespace-nowrap">${r.cbm}</td>
-            <td class="py-2.5 px-3 font-bold whitespace-nowrap">${r.unitId}</td>
+            <td class="py-2.5 px-3 font-bold whitespace-nowrap">${r.unitId}${idHoSub}</td>
             <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${r.model}</td>
             <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${r.tanggal}</td>
             <td class="py-2.5 px-3 text-right font-mono text-slate-700 whitespace-nowrap">${Number(r.hm).toLocaleString("id-ID")}</td>
@@ -756,6 +742,12 @@ document.getElementById("prioritySubtext").textContent =
             <td class="py-2.5 px-3 text-slate-600 max-w-xs">${r.source}</td>
             <td class="py-2.5 px-3 text-slate-600 max-w-xs">${r.action}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusCell}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-700 whitespace-nowrap">${r.noLab || "-"}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-700 whitespace-nowrap">${r.woNumber || "-"}</td>
+            <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${r.woDate || "-"}</td>
+            <td class="py-2.5 px-3 text-slate-600 max-w-xs">${r.woActivity || "-"}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-700 whitespace-nowrap">${hmFollowUpText}</td>
+            <td class="py-2.5 px-3 text-center text-slate-600 whitespace-nowrap">${r.closeDate || "-"}</td>
           </tr>
         `;
       }).join("");
@@ -770,7 +762,6 @@ document.getElementById("prioritySubtext").textContent =
       renderAll();
     }
 
-    // Modal handlers
     function openAddModal() {
       document.getElementById("inDate").value = new Date().toISOString().split("T")[0];
       document.getElementById("addModal").classList.remove("hidden");
@@ -784,6 +775,7 @@ document.getElementById("prioritySubtext").textContent =
         id: Date.now(),
         cbm: document.getElementById("inCbm").value,
         unitId: document.getElementById("inUnit").value.trim(),
+        idHo: "",
         model: document.getElementById("inModel").value.trim(),
         tanggal: document.getElementById("inDate").value,
         hm: normalizeHm(document.getElementById("inHm").value),
@@ -791,7 +783,13 @@ document.getElementById("prioritySubtext").textContent =
         rating: rating,
         source: document.getElementById("inSource").value.trim(),
         action: document.getElementById("inAction").value.trim(),
-        status: normalizeStatus(rating, document.getElementById("inStatus").value)
+        status: normalizeStatus(rating, document.getElementById("inStatus").value),
+        noLab: "-",
+        woNumber: "-",
+        woDate: "-",
+        woActivity: "-",
+        hmFollowUp: null,
+        closeDate: "-"
       };
       records.unshift(newRec);
       saveLocal();
@@ -809,7 +807,7 @@ document.getElementById("prioritySubtext").textContent =
       const text = document.getElementById("csvPasteArea").value.trim();
       if (!text) return alert("Tempelkan data CSV/Excel terlebih dahulu.");
       const parsed = parseCSVLines(text);
-      if (!parsed.length) return alert("Tidak ada baris valid yang terbaca. Pastikan urutan 10 kolom sesuai template.");
+      if (!parsed.length) return alert("Tidak ada baris valid yang terbaca. Pastikan urutan kolom sesuai template.");
       const mode = document.querySelector('input[name="importMode"]:checked').value;
       records = mode === "replace" ? parsed : [...parsed, ...records];
       saveLocal();
@@ -821,11 +819,19 @@ document.getElementById("prioritySubtext").textContent =
     }
 
     function exportCSV() {
-      const headers = ["CBM", "Unit ID", "Model", "Tanggal", "HM", "Komponen", "Rating", "Source of Abnormality", "Action / Rekomendasi", "Status"];
+      const headers = [
+        "CBM", "Unit ID", "Model", "Tanggal", "HM", "Komponen", "Rating",
+        "Source of Abnormality", "Action / Rekomendasi", "Status",
+        "No Lab", "WO Number", "WO Date", "WO Activity", "HM Follow Up", "Close Date", "ID HO"
+      ];
       const csvRows = [headers.join(",")];
       getPillarRecords().forEach(r => {
         const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        csvRows.push([r.cbm, r.unitId, r.model, r.tanggal, r.hm, r.komponen, r.rating, r.source, r.action, r.status].map(esc).join(","));
+        csvRows.push([
+          r.cbm, r.unitId, r.model, r.tanggal, r.hm, r.komponen, r.rating,
+          r.source, r.action, r.status,
+          r.noLab ?? "", r.woNumber ?? "", r.woDate ?? "", r.woActivity ?? "", r.hmFollowUp ?? "", r.closeDate ?? "", r.idHo ?? ""
+        ].map(esc).join(","));
       });
       const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -836,16 +842,6 @@ document.getElementById("prioritySubtext").textContent =
       URL.revokeObjectURL(url);
     }
 
-    function resetToSample() {
-      if (!confirm("Kembalikan data ke 12 baris data contoh awal?")) return;
-      records = JSON.parse(JSON.stringify(SAMPLE_DATA));
-      saveLocal();
-      populateModelFilter();
-      populateKomponenFilter();
-      renderAll();
-    }
-
-    // Init
     if (IS_READONLY) {
       document.getElementById("modeBadge").classList.remove("hidden");
       document.querySelectorAll(".admin-only").forEach(el => el.classList.add("readonly-hidden"));
