@@ -42,22 +42,22 @@
 </head>
 <body class="text-slate-800 min-h-screen">
 
-  <!-- HEADER -->
-  <header class="bg-gradient-to-r from-[#14532d] via-[#1e6b3a] to-[#237a43] text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <img src="./Logo Karunia.png" alt="Logo CBM" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-white/25 shrink-0" />
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Dashboard CBM Monitoring BDA-TJA</h1>
-          <span id="modeBadge" class="hidden px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-300 text-slate-900">READ-ONLY VIEWER</span>
+ <!-- HEADER -->
+    <header class="bg-gradient-to-r from-white via-[#1e6b3a] via-25% to-[#14532d] text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <img src="./Logo%20Karunia.png" alt="Logo CBM" class="h-14 sm:h-16 w-auto object-contain shrink-0" />
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white bg-[#14532d]/85 px-2.5 py-0.5 rounded-md shadow-sm">Dashboard CBM Monitoring BDA-TJA</h1>
+            <span id="modeBadge" class="hidden px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-300 text-slate-900">READ-ONLY VIEWER</span>
+          </div>
+          <p class="text-xs text-[#14532d] bg-white/90 px-2 py-0.5 rounded mt-1.5 inline-flex items-center gap-2 flex-wrap font-medium">
+            <span>Plant Maintenance &bull; Hauling &amp; Road Maintenance Fleet</span>
+            <span class="opacity-60">|</span>
+            <span id="dataSourceStatus" class="font-semibold text-[#14532d]">Memuat data...</span>
+          </p>
         </div>
-        <p class="text-xs text-emerald-100 mt-1 flex items-center gap-2 flex-wrap">
-          <span>Plant Maintenance &bull; Hauling &amp; Road Maintenance Fleet</span>
-          <span class="opacity-50">|</span>
-          <span id="dataSourceStatus" class="font-medium text-emerald-50">Memuat data...</span>
-        </p>
-      </div>
-
+        
       <div class="flex flex-wrap items-center gap-2">
         <button id="btnRefresh" onclick="refreshFromSheet()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
