@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard CBM Monitoring BDA-TJA</title>
+  <link rel="icon" type="image/png" href="./Logo%20Karunia.png" />
+  <link rel="apple-touch-icon" href="./Logo%20Karunia.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -41,38 +43,41 @@
   </style>
 </head>
 <body class="text-slate-800 min-h-screen">
-
+<!-- WATERMARK BACKGROUND HALAMAN (ALA SKRIPSI) -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none">
+      <img
+        src="./Background%20Header.jpeg"
+        alt=""
+        class="w-full h-full object-cover object-center opacity-[0.08] grayscale contrast-110 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-50/75 via-slate-50/65 to-emerald-50/75"></div>
+    </div>
 <!-- HEADER -->
-    <header class="bg-gradient-to-r from-white via-[#1e6b3a] via-25% to-[#14532d] text-white shadow-md sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center gap-3.5 min-w-0 flex-wrap sm:flex-nowrap">
-          <img src="./Logo%20Karunia.png" alt="Logo Karunia" class="h-14 sm:h-16 w-auto object-contain shrink-0" />
-          <div class="min-w-0">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">Dashboard CBM Monitoring BDA-TJA</h1>
-              <span id="modeBadge" class="hidden px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-300 text-slate-900">READ-ONLY VIEWER</span>
-            </div>
-            <p class="text-xs text-emerald-50/95 font-medium mt-0.5 flex items-center gap-2 flex-wrap [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
-              <span>Plant Maintenance &bull; Hauling &amp; Road Maintenance Fleet</span>
-              <span class="opacity-65">|</span>
-              <span id="dataSourceStatus" class="font-semibold text-white">Memuat data...</span>
-            </p>
+    <header class="relative z-30 bg-gradient-to-r from-white via-[#1e6b3a] via-25% to-[#14532d] text-white shadow-md sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0 flex-wrap sm:flex-nowrap">
+        <img src="./Logo%20Karunia.png" alt="Logo Karunia" class="h-14 sm:h-16 w-auto object-contain shrink-0" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">Dashboard CBM Monitoring BDA-TJA</h1>
+            <span id="modeBadge" class="hidden px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-300 text-slate-900">READ-ONLY VIEWER</span>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button id="btnRefresh" onclick="refreshFromSheet()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center gap-1.5 backdrop-blur-xs">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-            Refresh Data
-          </button>
-
-          <button type="button" onclick="openHeaderPhotoModal()" title="Lihat Foto Tim & Workshop" class="group relative h-12 sm:h-14 w-28 sm:w-36 rounded-xl overflow-hidden border border-white/35 shadow-sm bg-black/20 shrink-0 focus:outline-none focus:ring-2 focus:ring-amber-300">
-            <img src="./Background%20Header.jpeg" alt="Background Header" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-200" />
-            <span class="sr-only">Background Header</span>
-          </button>
+          <p class="text-xs text-emerald-50/95 font-medium mt-0.5 flex items-center gap-2 flex-wrap [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
+            <span>Plant Maintenance &bull; Hauling &amp; Road Maintenance Fleet</span>
+            <span class="opacity-65">|</span>
+            <span id="dataSourceStatus" class="font-semibold text-white">Memuat data...</span>
+          </p>
         </div>
       </div>
-    </header>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button id="btnRefresh" onclick="refreshFromSheet()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center gap-1.5 backdrop-blur-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          Refresh Data
+        </button>
+      </div>
+    </div>
+  </header>
    
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
